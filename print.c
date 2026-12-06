@@ -34,7 +34,7 @@ i++;
 
 int print_percent(void)
 {
-print_char('%');	
+return (print_char('%'));
 }
 
 
