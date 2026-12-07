@@ -15,6 +15,8 @@ int handle_spec(char c, va_list *args)
 		return (print_string(va_arg(*args, char *)));
 	if (c == '%')
 		return (print_percent());
+	if (c == 'd' || c == 'i')
+        return (print_number(va_arg(*args, int)));
 	if (print_char('%') == -1 || print_char(c) == -1)
 		return (-1);
 	return (2);

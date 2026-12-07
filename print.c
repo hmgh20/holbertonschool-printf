@@ -38,4 +38,34 @@ return (print_char('%'));
 }
 
 
+int print_number(int n)
+{
+	unsigned int num;
+	int count = 0;
+	int result;
 
+	if (n < 0)
+	{
+		if (print_char('-') == -1)
+			return (-1);
+		count++;
+		num = -(unsigned int)n;
+	}
+	else
+	{
+		num = n;
+	}
+
+	if (num >= 10)
+	{
+		result = print_number(num / 10);
+		if (result == -1)
+			return (-1);
+		count += result;
+	}
+
+	if (print_char((num % 10) + '0') == -1)
+		return (-1);
+
+	return (count + 1);
+}
